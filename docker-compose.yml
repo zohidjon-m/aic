@@ -1,0 +1,23 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: app
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+  # Optional: Judge0 for code execution (using a public instance or mock for now, but adding config for local)
+  # judge0:
+  #   image: judge0/judge0:latest
+  #   ...
+
+volumes:
+  postgres_data:
